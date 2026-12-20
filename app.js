@@ -7,6 +7,7 @@
   var FLOW = ["Quote", "Reserved", "Confirmed", "Assigned", "Dispatched", "En Route", "On Board", "Complete"];
   var SOURCES = ["Phone call", "Website booking link", "Hotel front desk", "Corporate account", "Partner company"];
   var DAY_START = 5 * 60, DAY_END = 24 * 60;
+  var PUBLIC_BOOKING_LINK = "https://htmlpreview.github.io/?https://github.com/wayneharvey3899-maker/gators-taxi-dispatch-demo/blob/main/index.html#booking";
 
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function iso(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
@@ -366,7 +367,7 @@
 
   // ---------- booking calendar ----------
   function renderBooking() {
-    var link = location.href.split("#")[0].split("?")[0] + "#booking";
+    var link = PUBLIC_BOOKING_LINK;
     $("bookingLink").value = link;
     var base = ui.calMonth || todayISO().slice(0, 7);
     var y = Number(base.slice(0, 4)), m = Number(base.slice(5, 7)) - 1;
