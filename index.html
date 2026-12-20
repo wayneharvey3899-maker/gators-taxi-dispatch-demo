@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gator's Taxi Dispatch — Enid, OK | By Julissa and Ronnie Harvey</title>
+<meta name="description" content="Gator's Taxi dispatch demo for Enid, Oklahoma: trips, fleet schedules, team roles, automatic pricing, documents, booking calendar, and partner trips. By Julissa and Ronnie Harvey. Demo Mode only.">
+<meta name="theme-color" content="#1f6b3a">
+
+<!-- Text-message / social link preview -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gator's Taxi — Enid, OK">
+<meta property="og:title" content="Gator's Taxi Dispatch — Enid, OK">
+<meta property="og:description" content="Trips, fleet, team, pricing, documents, booking calendar, and partner trips in one place. By Julissa and Ronnie Harvey. Demo Mode only.">
+<meta property="og:image" content="https://raw.githubusercontent.com/wayneharvey3899-maker/gators-taxi-enid-demo/main/emblem.jpg">
+<meta property="og:image:alt" content="Gator's Taxi Enid, OK emblem">
+<meta name="twitter:title" content="Gator's Taxi Dispatch — Enid, OK">
+<meta name="twitter:description" content="Trips, fleet, team, pricing, documents, booking calendar, and partner trips in one place. By Julissa and Ronnie Harvey. Demo Mode only.">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/wayneharvey3899-maker/gators-taxi-enid-demo/main/emblem.jpg">
+<link rel="icon" type="image/jpeg" href="https://raw.githubusercontent.com/wayneharvey3899-maker/gators-taxi-enid-demo/main/emblem.jpg">
+<link rel="apple-touch-icon" href="https://raw.githubusercontent.com/wayneharvey3899-maker/gators-taxi-enid-demo/main/emblem.jpg">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div class="demo-banner">Demo Mode &mdash; Interactive Preview &bull; All trips, people, flights, and partners shown are fictional sample data</div>
+<div class="senior-banner" id="seniorBanner" role="region" aria-label="Senior / Jitterbug Mode">
+  <button id="seniorToggle" type="button" aria-pressed="false" aria-label="Turn Senior / Jitterbug Mode on or off. Makes text and buttons larger with higher contrast.">&#128083; Senior / Jitterbug Mode: OFF</button>
+  <span class="senior-note">Jitterbug-friendly senior design: very large buttons, big high-contrast text, and simple screens.</span>
+</div>
+<header>
+  <div class="brand">
+    <img class="emblem" src="https://raw.githubusercontent.com/wayneharvey3899-maker/gators-taxi-enid-demo/main/emblem.jpg" width="96" height="96" alt="Gator's Taxi Enid, Oklahoma emblem">
+    <div>
+      <h1>Gator's Taxi <small>Dispatch &amp; Operations &bull; Enid, Oklahoma</small></h1>
+      <p class="credit">By Julissa and Ronnie Harvey</p>
+    </div>
+  </div>
+  <div class="rolebar">
+    <label for="roleSelect">Signed in as</label>
+    <select id="roleSelect" aria-describedby="roleNote">
+      <option value="admin">Admin</option>
+      <option value="driver">Driver (Demo Driver Ray)</option>
+      <option value="viewer">Viewer</option>
+    </select>
+    <span id="roleNote" class="role-note"></span>
+  </div>
+  <nav id="tabs" aria-label="Main">
+    <button data-tab="home" class="active">Home</button>
+    <button data-tab="trips">Trips</button>
+    <button data-tab="airport">Airport</button>
+    <button data-tab="fleet">Fleet</button>
+    <button data-tab="team">Team</button>
+    <button data-tab="pricing">Pricing</button>
+    <button data-tab="docs">Documents</button>
+    <button data-tab="booking">Booking</button>
+    <button data-tab="partners">Partners</button>
+    <button data-tab="directory">Directory</button>
+  </nav>
+</header>
+<main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <section id="tab-home" class="tab active">
+    <div class="card welcome">
+      <h2>Welcome to Gator's Taxi Dispatch</h2>
+      <p>One place for every trip, every driver, every vehicle, and every client of Gator's Taxi in Enid, Oklahoma. Built for independent operators and small companies who want professional dispatch at a price that fits a small business.</p>
+      <p class="plan-note"><b>Plan:</b> Everything below is included. No monthly subscription. No per-booking fees.</p>
+      <p class="credit-big">By Julissa and Ronnie Harvey</p>
+    </div>
+    <div class="kpis" id="homeKpis"></div>
+    <h3>What you can do from day one</h3>
+    <div class="feature-grid">
+      <button class="feature" data-goto="trips"><b>Every trip in one place</b><span>Follow each ride from Quote all the way to Complete, with airport details attached.</span></button>
+      <button class="feature" data-goto="fleet"><b>Fleet without double-booking</b><span>Each vehicle keeps its own schedule. Add as many vehicles as you need.</span></button>
+      <button class="feature" data-goto="team"><b>Bring your team in</b><span>Admin, Driver, and Viewer roles keep everyone on the right screen.</span></button>
+      <button class="feature" data-goto="pricing"><b>Automatic trip pricing</b><span>Hourly, transfer, geo-fenced zone, and booking-source rates.</span></button>
+      <button class="feature" data-goto="docs"><b>Confirmations, invoices &amp; receipts</b><span>Professional documents with the Gator's Taxi emblem on every one.</span></button>
+    </div>
+    <h3>Connect to where the trips are</h3>
+    <div class="feature-grid">
+      <button class="feature" data-goto="partners"><b>Dispatch network ready</b><span>Built to connect with partner companies across many dispatch systems (demo view).</span></button>
+      <button class="feature" data-goto="booking"><b>Public booking calendar</b><span>Give clients and affiliates your Gator's Taxi profile and booking link.</span></button>
+      <button class="feature" data-goto="partners"><b>Partner trip sharing</b><span>Send overflow trips to trusted partners and receive trips from them.</span></button>
+      <button class="feature" data-goto="directory"><b>Local directory listing</b><span>See how Gator's Taxi appears to riders searching for a ride in Enid (demo).</span></button>
+    </div>
+    <div class="card"><p class="hint">This is a demo preview. Nothing here sends a text, email, charge, or booking to anyone. Use <b>Reset Demo Data</b> on the Trips screen to start over.</p></div>
+  </section>
+
+  <section id="tab-trips" class="tab">
+    <div class="card">
+      <div class="head-row"><h2>Trips</h2><button class="sm" id="resetDemo" type="button">Reset Demo Data</button></div>
+      <p class="hint">Status flow: <span id="flowLegend"></span></p>
+      <div class="row filters">
+        <label>Show date<select id="tripDate"></select></label>
+        <label>Status<select id="tripStatusFilter"><option value="">All statuses</option></select></label>
+      </div>
+    </div>
+    <div id="tripList"></div>
+    <div class="card" id="newTripCard">
+      <h3>New trip (starts as a Quote)</h3>
+      <form id="newTripForm" novalidate>
+        <div class="grid2">
+          <label>Client name *<input name="client" required></label>
+          <label>Phone<input name="phone" type="tel" placeholder="580-555-0100"></label>
+          <label>Pickup *<input name="pickup" required placeholder="e.g. 123 W Randolph Ave, Enid"></label>
+          <label>Drop-off *<input name="dropoff" required placeholder="e.g. Integris Bass Baptist, Enid"></label>
+          <label>Date<input name="date" type="date"></label>
+          <label>Pickup time<input name="start" type="time" value="10:00"></label>
+          <label>Estimated length (minutes)<input name="dur" type="number" min="15" max="720" step="15" value="45"></label>
+          <label>Passengers<input name="pax" type="number" min="1" max="14" value="1"></label>
+          <label>Pricing<select name="pricing"><option value="transfer">Transfer (flat)</option><option value="hourly">Hourly</option><option value="zone">Geo-fenced zone</option><option value="source">Source-specific</option></select></label>
+          <label>Booking source<select name="source"></select></label>
+        </div>
+        <label class="check"><input name="airport" type="checkbox"> Airport trip (attach sample flight details)</label>
+        <button class="cta big" type="submit">Save Quote</button>
+        <div class="msg" id="newTripMsg"></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="tab-airport" class="tab">
+    <div class="card">
+      <h2>Airport Mode</h2>
+      <p class="sample-flag">Sample flight data for demonstration only &mdash; not a live flight feed.</p>
+      <p class="hint">For airport pickups, the trip carries the flight number, flight status, terminal, gate, and baggage claim so the driver knows where to meet the rider. Airports below: Will Rogers World Airport (OKC) and Tulsa International (TUL), both served from Enid.</p>
+    </div>
+    <div id="airportList"></div>
+  </section>
+
+  <section id="tab-fleet" class="tab">
+    <div class="card">
+      <div class="head-row"><h2>Fleet Schedules</h2><span class="hint" id="fleetDateLabel"></span></div>
+      <p class="hint">Every vehicle has its own schedule. A vehicle cannot be booked for two trips that overlap in time.</p>
+      <label>Schedule date<select id="fleetDate"></select></label>
+      <div class="daybar" aria-hidden="true"><span>5 AM</span><span>9 AM</span><span>1 PM</span><span>5 PM</span><span>9 PM</span><span>12 AM</span></div>
+      <div id="fleetList"></div>
+    </div>
+    <div class="card" id="addVehicleCard">
+      <h3>Add a vehicle</h3>
+      <p class="hint">Unlimited vehicles &mdash; no fleet cap.</p>
+      <form id="addVehicleForm" novalidate>
+        <div class="grid2">
+          <label>Vehicle name *<input name="name" placeholder="e.g. Van 4" required></label>
+          <label>Type<select name="type"><option>Sedan</option><option>SUV</option><option>Minivan</option><option>Van (wheelchair accessible)</option></select></label>
+          <label>Seats<input name="seats" type="number" min="1" max="15" value="4"></label>
+        </div>
+        <button class="cta" type="submit">Add Vehicle</button>
+        <div class="msg" id="addVehicleMsg"></div>
+      </form>
+    </div>
+    <div class="card">
+      <h3>Check a time slot</h3>
+      <p class="hint">See which vehicles are free for a time window before you assign a trip.</p>
+      <div class="grid2">
+        <label>Start time<input id="chkStart" type="time" value="09:00"></label>
+        <label>Length (minutes)<input id="chkDur" type="number" min="15" max="720" step="15" value="60"></label>
+      </div>
+      <button class="cta" id="chkBtn" type="button">Check Availability</button>
+      <div id="chkResult" class="msg"></div>
+    </div>
+  </section>
+
+  <section id="tab-team" class="tab">
+    <div class="card">
+      <h2>Team &amp; Roles</h2>
+      <p class="hint">Switch the "Signed in as" role at the top to see what each role can do.</p>
+      <div class="table-wrap"><table class="roles">
+        <thead><tr><th>Action</th><th>Admin</th><th>Driver</th><th>Viewer</th></tr></thead>
+        <tbody>
+          <tr><td>See trips, fleet, and documents</td><td>Yes</td><td>Own trips</td><td>Yes</td></tr>
+          <tr><td>Create quotes and edit trips</td><td>Yes</td><td>No</td><td>No</td></tr>
+          <tr><td>Assign vehicles</td><td>Yes</td><td>No</td><td>No</td></tr>
+          <tr><td>Move trip status forward</td><td>Yes</td><td>Own trips</td><td>No</td></tr>
+          <tr><td>Change prices and rates</td><td>Yes</td><td>No</td><td>No</td></tr>
+          <tr><td>Add vehicles and team members</td><td>Yes</td><td>No</td><td>No</td></tr>
+          <tr><td>Send or accept partner trips</td><td>Yes</td><td>No</td><td>No</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <h3>Team members (sample)</h3>
+      <div id="teamList"></div>
+      <form id="addMemberForm" novalidate>
+        <div class="grid2">
+          <label>Name *<input name="name" required></label>
+          <label>Role<select name="role"><option value="Admin">Admin</option><option value="Driver">Driver</option><option value="Viewer">Viewer</option></select></label>
+        </div>
+        <button class="cta" type="submit">Add Team Member</button>
+        <div class="msg" id="addMemberMsg"></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="tab-pricing" class="tab">
+    <div class="card">
+      <h2>Automatic Pricing</h2>
+      <p class="hint">Pick a pricing method and the fare is calculated for you. Sample demo rates.</p>
+      <div class="seg" id="priceMode" role="tablist" aria-label="Pricing method">
+        <button data-mode="hourly" class="active" type="button">Hourly</button>
+        <button data-mode="transfer" type="button">Transfer</button>
+        <button data-mode="zone" type="button">Geo-fenced</button>
+        <button data-mode="source" type="button">Source-specific</button>
+      </div>
+      <div id="priceFields"></div>
+      <div id="priceResult" class="price-result" aria-live="polite"></div>
+    </div>
+    <div class="card">
+      <h3>Rate table (sample)</h3>
+      <div id="rateTable"></div>
+    </div>
+  </section>
+
+  <section id="tab-docs" class="tab">
+    <div class="card">
+      <h2>Confirmations, Invoices &amp; Receipts</h2>
+      <div class="grid2">
+        <label>Trip<select id="docTrip"></select></label>
+        <label>Document<select id="docType"><option value="confirmation">Confirmation</option><option value="invoice">Invoice</option><option value="receipt">Receipt</option></select></label>
+      </div>
+      <div class="row">
+        <button class="cta" id="docPrint" type="button">Print / Save as PDF</button>
+        <button class="sm" id="docPaid" type="button">Mark as Paid (demo)</button>
+      </div>
+      <p class="hint">Every document carries the Gator's Taxi emblem. Demo documents only; nothing is emailed.</p>
+    </div>
+    <div id="docPreview" class="doc"></div>
+  </section>
+
+  <section id="tab-booking" class="tab">
+    <div class="card">
+      <h2>Public Booking Calendar</h2>
+      <p class="hint">Share your Gator's Taxi profile and booking link with clients and affiliates.</p>
+      <div class="linkbox">
+        <label for="bookingLink">Your booking link (demo)</label>
+        <div class="row"><input id="bookingLink" readonly><button class="sm" id="copyLink" type="button">Copy</button></div>
+        <div class="msg" id="copyMsg"></div>
+      </div>
+      <div class="profile">
+        <img src="https://raw.githubusercontent.com/wayneharvey3899-maker/gators-taxi-enid-demo/main/emblem.jpg" alt="Gator's Taxi emblem" width="64" height="64">
+        <div><b>Gator's Taxi</b><br>Enid, Oklahoma &bull; Local rides, airport runs, hourly service<br><span class="hint">Profile shown to clients (demo)</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="head-row"><h3 id="calTitle">Calendar</h3><div class="row"><button class="sm" id="calPrev" type="button" aria-label="Previous month">&lsaquo; Prev</button><button class="sm" id="calNext" type="button" aria-label="Next month">Next &rsaquo;</button></div></div>
+      <div class="cal" id="cal"></div>
+      <div id="calDay"></div>
+    </div>
+    <div class="card">
+      <h3>Client booking request (demo)</h3>
+      <p class="hint">Requests from the booking link arrive as a Quote on the Trips screen. Only name and phone are required.</p>
+      <form id="bookReqForm" novalidate>
+        <div class="grid2">
+          <label>Name *<input name="client" required autocomplete="name"></label>
+          <label>Phone number *<input name="phone" type="tel" required autocomplete="tel" placeholder="580-555-0100"></label>
+          <label>Pickup<input name="pickup" placeholder="Pickup address"></label>
+          <label>Drop-off<input name="dropoff" placeholder="Drop-off address"></label>
+          <label>Date<input name="date" type="date"></label>
+          <label>Pickup time<input name="start" type="time" value="09:00"></label>
+        </div>
+        <button class="cta big" type="submit">Request Ride</button>
+        <div class="msg" id="bookReqMsg"></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="tab-partners" class="tab">
+    <div class="card">
+      <h2>Partner Trip Sharing</h2>
+      <p class="sample-flag">Demo only &mdash; fictional partner companies. Not connected to any live dispatch network.</p>
+      <p class="hint">When your fleet is full, send a trip to a trusted partner. Partners can also send trips to you.</p>
+    </div>
+    <div class="card">
+      <h3>Send a trip to a partner</h3>
+      <div class="grid2">
+        <label>Trip<select id="farmTrip"></select></label>
+        <label>Partner<select id="farmPartner"></select></label>
+      </div>
+      <button class="cta" id="farmSend" type="button">Send to Partner</button>
+      <div class="msg" id="farmMsg"></div>
+      <div id="farmSent"></div>
+    </div>
+    <div class="card">
+      <h3>Incoming partner trips</h3>
+      <div id="farmInbox"></div>
+    </div>
+    <div class="card">
+      <h3>Trusted partners (sample)</h3>
+      <div id="partnerList"></div>
+    </div>
+  </section>
+
+  <section id="tab-directory" class="tab">
+    <div class="card">
+      <h2>Directory Listing</h2>
+      <p class="sample-flag">Demo preview of a directory listing &mdash; not a live listing on any outside directory.</p>
+    </div>
+    <div class="card directory">
+      <div class="dir-search row"><input id="dirSearch" placeholder="Search Enid ride providers" aria-label="Search directory" value="Enid"></div>
+      <div id="dirResults"></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <p><b>Gator's Taxi</b> &bull; Enid, Oklahoma</p>
+  <p>By Julissa and Ronnie Harvey</p>
+  <p class="fine">Demo Mode &bull; Educational preview &bull; All sample data is fictional and stays in this browser.</p>
+</footer>
+<script src="app.js"></script>
+</body></html>
